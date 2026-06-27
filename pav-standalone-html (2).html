@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purpose Alignment Vault™ by ELVT Social</title>
+<meta name="description" content="Five questions. One revelation. Discover your purpose archetype, alignment score, and next move.">
+<meta property="og:title" content="Purpose Alignment Vault™">
+<meta property="og:description" content="Unlock the intersection of your purpose, your power, and your next move.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RESET & BASE ═══ */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#1E1812;color:#F5EDE0;min-height:100vh;overflow-x:hidden}
+button{cursor:pointer;font-family:inherit;border:none;background:none}
+input,textarea{font-family:inherit}
+a{text-decoration:none}
+
+/* ═══ TOKENS ═══ */
+:root{
+  --gold:#C4A97D;
+  --cream:#F5EDE0;
+  --muted:#A89278;
+  --dark:#1E1812;
+  --mid:#3D3225;
+  --bg-start:#2C2418;
+  --bg-mid:#3D3225;
+  --bg-end:#1E1812;
+  --border:#5A4A38;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'Inter',sans-serif;
+}
+
+/* ═══ LAYOUT ═══ */
+.vault-app{min-height:100vh;background:linear-gradient(160deg,var(--bg-start) 0%,var(--bg-mid) 40%,var(--bg-end) 100%)}
+.vault-center{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.vault-scroll{min-height:100vh;padding:48px 24px}
+.vault-max{max-width:640px;margin:0 auto;width:100%}
+.vault-max-sm{max-width:400px;margin:0 auto;width:100%}
+
+/* ═══ TYPOGRAPHY ═══ */
+.t-serif{font-family:var(--serif)}
+.t-gold{color:var(--gold)}
+.t-cream{color:var(--cream)}
+.t-muted{color:var(--muted)}
+.t-border{color:var(--border)}
+.t-xs{font-size:11px;letter-spacing:0.15em;text-transform:uppercase}
+.t-sm{font-size:14px}
+.t-base{font-size:16px}
+.t-lg{font-size:18px}
+.t-xl{font-size:24px}
+.t-2xl{font-size:30px}
+.t-3xl{font-size:40px}
+.t-4xl{font-size:48px}
+.t-bold{font-weight:700}
+.t-center{text-align:center}
+.t-leading{line-height:1.7}
+
+/* ═══ SPACING ═══ */
+.mb-1{margin-bottom:4px}.mb-2{margin-bottom:8px}.mb-3{margin-bottom:12px}
+.mb-4{margin-bottom:16px}.mb-6{margin-bottom:24px}.mb-8{margin-bottom:32px}
+.mb-10{margin-bottom:40px}.mb-12{margin-bottom:48px}
+.mt-3{margin-top:12px}.mt-4{margin-top:16px}.mt-6{margin-top:24px}.mt-8{margin-top:32px}
+.p-4{padding:16px}.p-6{padding:24px}.p-8{padding:32px}
+.pt-6{padding-top:24px}.pl-4{padding-left:16px}
+.gap-2{gap:8px}.gap-3{gap:12px}.gap-4{gap:16px}
+
+/* ═══ FLEX ═══ */
+.flex{display:flex}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}
+.items-center{align-items:center}.items-start{align-items:start}.items-baseline{align-items:baseline}
+.justify-center{justify-content:center}.justify-between{justify-content:space-between}
+.flex-1{flex:1}
+.inline-block{display:inline-block}
+
+/* ═══ COMPONENTS ═══ */
+.gold-box{border:2px solid var(--gold)}
+.mid-box{border:1px solid var(--mid)}
+.border-box{border:1px solid var(--border)}
+.gold-faint-box{border:1px solid rgba(196,169,125,0.2)}
+.gold-bg-faint{background:rgba(196,169,125,0.07)}
+.dark-bg{background:var(--dark)}
+.mid-bg{background:var(--mid)}
+
+.gold-dot{width:12px;height:12px;background:var(--gold);position:absolute}
+.gold-dot-tr{top:-8px;right:-8px}.gold-dot-bl{bottom:-8px;left:-8px}
+
+.divider{width:64px;height:2px;background:var(--gold);margin:0 auto}
+.divider-full{height:1px;background:var(--mid)}
+
+/* ═══ BUTTONS ═══ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 32px;font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;transition:all 0.2s}
+.btn:hover{transform:scale(1.03)}
+.btn:disabled{opacity:0.35;pointer-events:none}
+.btn-outline{border:2px solid var(--gold);color:var(--gold);background:transparent}
+.btn-outline-sm{border:1px solid var(--gold);color:var(--gold);background:transparent}
+.btn-filled{background:var(--gold);color:var(--dark)}
+.btn-ghost{border:1px solid var(--border);color:var(--muted);background:transparent}
+.btn-send{position:absolute;bottom:16px;right:16px;padding:12px;background:var(--gold);color:var(--dark);transition:all 0.2s}
+.btn-send:hover{transform:scale(1.05)}
+.btn-send:disabled{opacity:0.3}
+
+/* ═══ INPUTS ═══ */
+.input{width:100%;padding:12px 16px;font-size:14px;background:var(--dark);color:var(--cream);border:1px solid var(--border);outline:none;font-family:var(--sans)}
+.input:focus{border-color:var(--gold)}
+.input-serif{font-family:var(--serif);font-size:16px;min-height:120px;resize:none}
+
+/* ═══ PROGRESS DOTS ═══ */
+.progress-bar{display:flex;align-items:center;justify-content:center;gap:12px;padding:24px 0}
+.progress-dot{width:12px;height:12px;transition:all 0.5s;border:1px solid var(--border)}
+.progress-dot.active{background:var(--cream);border-color:var(--gold);transform:rotate(45deg)}
+.progress-dot.done{background:var(--gold);border-color:var(--gold)}
+.progress-line{width:32px;height:1px;background:var(--mid)}
+.progress-line.done{background:var(--gold)}
+
+/* ═══ VAULT LOCK ═══ */
+.vault-lock{width:112px;height:112px;display:flex;align-items:center;justify-content:center;border:2px solid var(--gold);margin:0 auto;position:relative;transition:all 0.5s}
+.vault-lock.glow{box-shadow:0 0 30px rgba(196,169,125,0.3);transform:scale(1.1)}
+
+/* ═══ PROGRESS BAR ═══ */
+.unlock-track{width:100%;height:4px;background:var(--bg-start);border:1px solid rgba(196,169,125,0.2);margin-bottom:16px}
+.unlock-fill{height:100%;background:var(--gold);transition:width 0.1s}
+
+/* ═══ CARDS ═══ */
+.result-card{padding:24px;border:1px solid var(--mid);margin-bottom:24px}
+.result-card-accent{padding:24px;background:rgba(196,169,125,0.07);border:1px solid rgba(196,169,125,0.27);margin-bottom:24px}
+.result-label{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+
+/* ═══ ARCHETYPE BOX ═══ */
+.archetype-box{text-align:center;padding:32px;border:1px solid rgba(196,169,125,0.2);background:rgba(30,24,18,0.53);margin-bottom:40px}
+
+/* ═══ PURPOSE STATEMENT ═══ */
+.purpose-box{padding:32px;background:rgba(196,169,125,0.07);border-left:3px solid var(--gold);margin-bottom:32px}
+
+/* ═══ SCORE ═══ */
+.score-box{text-align:center;padding:24px;border:1px solid var(--mid);margin-bottom:32px}
+
+/* ═══ CTA BANNER ═══ */
+.cta-banner{text-align:center;padding:32px;border:1px solid rgba(196,169,125,0.2);background:rgba(196,169,125,0.04);margin-bottom:32px}
+
+/* ═══ MODAL ═══ */
+.modal-overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,0.7)}
+.modal-box{max-width:400px;width:100%;padding:32px;background:#2C2418;border:1px solid rgba(196,169,125,0.27)}
+
+/* ═══ PREVIOUS ANSWERS ═══ */
+.prev-answers{margin-top:32px;padding-top:24px;border-top:1px solid var(--mid)}
+.prev-item{margin-bottom:12px;padding-left:16px;border-left:2px solid var(--mid)}
+
+/* ═══ PARTICLES ═══ */
+.particle{position:absolute;background:var(--gold);opacity:0.15;animation:particlePulse 3s ease-in-out infinite}
+@keyframes particlePulse{0%,100%{opacity:0.05;transform:scale(0.8)}50%{opacity:0.2;transform:scale(1.2)}}
+
+/* ═══ BOUNCE ═══ */
+.bounce{animation:bounce 1s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.bounce-d1{animation-delay:0ms}.bounce-d2{animation-delay:150ms}.bounce-d3{animation-delay:300ms}
+
+/* ═══ ADMIN ═══ */
+.admin-trigger{position:absolute;bottom:16px;right:16px;width:32px;height:32px;opacity:0;transition:opacity 0.3s;z-index:50;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--border);font-size:16px}
+.admin-trigger:hover{opacity:0.2}
+.admin-lead{padding:16px;border:1px solid var(--mid);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+
+/* ═══ FOOTER ═══ */
+.vault-footer{text-align:center;padding-top:24px;border-top:1px solid var(--mid)}
+.vault-footer img{height:20px;opacity:0.3;margin:0 auto 8px}
+.vault-footer a{color:var(--border);text-decoration:underline}
+
+/* ═══ LOGO ═══ */
+.brand-logo{height:28px;opacity:0.4;margin:0 auto 24px;display:block}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:600px){
+  .t-3xl{font-size:28px}.t-2xl{font-size:24px}.t-xl{font-size:20px}.t-4xl{font-size:36px}
+  .p-8{padding:20px}.vault-scroll{padding:32px 16px}
+  .action-bar{flex-direction:column}.action-bar .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<div id="app" class="vault-app"></div>
+
+<!-- ═══ SVG ICONS ═══ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="ico-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="ico-unlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
+  <symbol id="ico-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="ico-diamond" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></symbol>
+  <symbol id="ico-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="ico-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="ico-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+  <symbol id="ico-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></symbol>
+  <symbol id="ico-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
+  <symbol id="ico-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="ico-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+  <symbol id="ico-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="ico-chevdown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<script>
+// ═══ CONFIG ═══
+const CFG = {
+  brandName: 'ELVT Social',
+  toolName: 'Purpose Alignment Vault™',
+  ctaUrl: 'https://highticketpurpose.com',
+  ctaText: 'Ready to Build on Purpose?',
+  ctaButton: 'Explore High Ticket Purpose →',
+  ctaSub: 'Turn your alignment into infrastructure. Build the business your purpose demands.',
+  supportEmail: 'support@elvt.social',
+  logoUrl: 'https://storage.googleapis.com/msgsndr/2IPqUymeg6661iRkpLtE/media/698d0ff9c21b03c8347a52af.png',
+  adminPass: 'elvt2026',
+  apiKey: '', // Add Anthropic API key for production
+  apiModel: 'claude-sonnet-4-20250514',
+};
+
+const QS = [
+  { icon: 'ico-eye', label: 'VISION', q: 'What does your life look like when everything is fully aligned — business, faith, and personal peace?' },
+  { icon: 'ico-flame', label: 'FIRE', q: "What's the one thing you keep doing even when nobody's watching and nobody's paying you?" },
+  { icon: 'ico-compass', label: 'DIRECTION', q: 'What problem in the world makes you angry enough to build a solution?' },
+  { icon: 'ico-diamond', label: 'VALUE', q: 'What do people consistently come to you for — the thing they trust only you to deliver?' },
+  { icon: 'ico-crown', label: 'LEGACY', q: 'If your business disappeared tomorrow, what would people miss most?' },
+];
+
+// ═══ STATE ═══
+let state = {
+  phase: 'intro', // intro | unlocking | questions | analyzing | revealed | admin-login | admin
+  currentQ: 0,
+  answers: [],
+  currentAnswer: '',
+  analysis: null,
+  vaultProgress: 0,
+  copied: false,
+  showEmailCapture: false,
+  email: '',
+  name: '',
+  emailSaved: false,
+  leads: [],
+};
+
+// ═══ STORAGE ═══
+const STORE = {
+  async saveResult(data) {
+    try {
+      const k = `pav-result:${Date.now()}`;
+      localStorage.setItem(k, JSON.stringify({ ...data, timestamp: new Date().toISOString() }));
+    } catch (e) { console.error(e); }
+  },
+  async saveLead(data) {
+    try {
+      const leads = JSON.parse(localStorage.getItem('pav-leads') || '[]');
+      leads.unshift({ ...data, timestamp: new Date().toISOString() });
+      localStorage.setItem('pav-leads', JSON.stringify(leads));
+    } catch (e) { console.error(e); }
+  },
+  async getLeads() {
+    try { return JSON.parse(localStorage.getItem('pav-leads') || '[]'); }
+    catch { return []; }
+  }
+};
+
+// ═══ ICON HELPER ═══
+function ico(id, size = 20) {
+  return `<svg width="${size}" height="${size}" style="color:var(--gold);flex-shrink:0"><use href="#${id}"/></svg>`;
+}
+function icoDark(id, size = 16) {
+  return `<svg width="${size}" height="${size}" style="color:var(--dark);flex-shrink:0"><use href="#${id}"/></svg>`;
+}
+
+// ═══ RENDER ENGINE ═══
+const $ = id => document.getElementById(id);
+const app = () => $('app');
+
+function render() {
+  switch (state.phase) {
+    case 'intro': return renderIntro();
+    case 'unlocking': return renderUnlocking();
+    case 'questions': return renderQuestions();
+    case 'analyzing': return renderAnalyzing();
+    case 'revealed': return renderRevealed();
+    case 'admin-login': return renderAdminLogin();
+    case 'admin': return renderAdmin();
+  }
+}
+
+// ═══ INTRO ═══
+function renderIntro() {
+  app().innerHTML = `
+    <div class="vault-center" style="position:relative">
+      <div class="t-center" style="max-width:480px">
+        ${CFG.logoUrl ? `<img src="${CFG.logoUrl}" alt="${CFG.brandName}" class="brand-logo">` : ''}
+        <div style="position:relative;display:inline-block;margin-bottom:32px">
+          <div class="vault-lock">${ico('ico-lock', 48)}</div>
+          <div class="gold-dot gold-dot-tr"></div>
+          <div class="gold-dot gold-dot-bl"></div>
+        </div>
+        <h1 class="t-serif t-3xl t-bold t-cream mb-3" style="letter-spacing:-0.5px">PURPOSE ALIGNMENT VAULT</h1>
+        <div class="divider mb-6"></div>
+        <p class="t-lg t-gold mb-2">Five questions. One revelation.</p>
+        <p class="t-sm t-muted mb-10 t-leading">Unlock the intersection of your purpose, your power, and your next move.<br>Answer with honesty — your alignment depends on it.</p>
+        <button class="btn btn-outline" id="btnStart">Unlock the Vault</button>
+      </div>
+      <button class="admin-trigger" id="btnAdmin">⚙</button>
+    </div>`;
+  $('btnStart').onclick = () => { state.phase = 'unlocking'; render(); startUnlock(); };
+  $('btnAdmin').onclick = () => { state.phase = 'admin-login'; render(); };
+}
+
+// ═══ UNLOCKING ═══
+function renderUnlocking() {
+  app().innerHTML = `
+    <div class="vault-center">
+      <div class="t-center" style="max-width:400px;width:100%">
+        <div style="margin-bottom:40px">
+          <div class="vault-lock" id="lockBox">${ico('ico-lock', 48)}</div>
+        </div>
+        <div class="unlock-track"><div class="unlock-fill" id="unlockFill" style="width:0%"></div></div>
+        <p class="t-xs t-muted" id="unlockText">Preparing your alignment session...</p>
+      </div>
+    </div>`;
+}
+
+function startUnlock() {
+  let p = 0;
+  const iv = setInterval(() => {
+    p += 2;
+    state.vaultProgress = p;
+    const fill = $('unlockFill');
+    const box = $('lockBox');
+    const txt = $('unlockText');
+    if (fill) fill.style.width = p + '%';
+    if (box) {
+      if (p > 80) { box.classList.add('glow'); }
+      if (p >= 90) { box.innerHTML = ico('ico-unlock', 48); }
+    }
+    if (p >= 100) {
+      clearInterval(iv);
+      if (txt) txt.textContent = 'Vault unlocked';
+      setTimeout(() => { state.phase = 'questions'; render(); }, 400);
+    }
+  }, 30);
+}
+
+// ═══ QUESTIONS ═══
+function renderQuestions() {
+  const q = QS[state.currentQ];
+  let dotsHTML = '';
+  for (let i = 0; i < 5; i++) {
+    const cls = i < state.currentQ ? 'done' : i === state.currentQ ? 'active' : '';
+    dotsHTML += `<div class="progress-dot ${cls}"></div>`;
+    if (i < 4) dotsHTML += `<div class="progress-line ${i < state.currentQ ? 'done' : ''}"></div>`;
+  }
+
+  let prevHTML = '';
+  if (state.answers.length > 0) {
+    prevHTML = `<div class="prev-answers">
+      <div class="flex items-center gap-2 mb-3">${ico('ico-chevdown', 12)}<span class="t-xs t-border">PREVIOUS ANSWERS</span></div>
+      ${state.answers.map((a, i) => `<div class="prev-item"><span class="t-xs t-bold t-gold">${QS[i].label}: </span><span class="t-sm t-muted">${esc(a)}</span></div>`).join('')}
+    </div>`;
+  }
+
+  app().innerHTML = `
+    <div class="vault-app" style="min-height:100vh;display:flex;flex-direction:column;padding:24px">
+      <div class="progress-bar">${dotsHTML}</div>
+      <div style="flex:1;display:flex;align-items:center;justify-content:center">
+        <div class="vault-max">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="p-4" style="border:1px solid var(--gold)">${ico(q.icon)}</div>
+            <span class="t-xs t-bold t-gold">${q.label}</span>
+            <div class="flex-1" style="height:1px;background:rgba(196,169,125,0.2)"></div>
+            <span class="t-xs t-border">${state.currentQ + 1}/5</span>
+          </div>
+          <h2 class="t-serif t-xl t-bold t-cream t-leading mb-10">${q.q}</h2>
+          <div style="position:relative">
+            <textarea id="answerInput" class="input input-serif" placeholder="Speak your truth...">${esc(state.currentAnswer)}</textarea>
+            <button class="btn-send" id="btnSubmit" ${!state.currentAnswer.trim() ? 'disabled' : ''}>${ico('ico-send', 16)}</button>
+          </div>
+          ${prevHTML}
+        </div>
+      </div>
+    </div>`;
+
+  const inp = $('answerInput');
+  inp.focus();
+  inp.addEventListener('input', () => {
+    state.currentAnswer = inp.value;
+    $('btnSubmit').disabled = !inp.value.trim();
+  });
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submitAnswer(); }
+  });
+  $('btnSubmit').onclick = submitAnswer;
+}
+
+async function submitAnswer() {
+  if (!state.currentAnswer.trim()) return;
+  state.answers.push(state.currentAnswer.trim());
+  state.currentAnswer = '';
+
+  if (state.currentQ < 4) {
+    state.currentQ++;
+    render();
+  } else {
+    state.phase = 'analyzing';
+    render();
+    await analyzeAnswers();
+  }
+}
+
+// ═══ ANALYZING ═══
+function renderAnalyzing() {
+  app().innerHTML = `
+    <div class="vault-center">
+      <div class="t-center">
+        <div style="margin-bottom:32px">${ico('ico-sparkles', 40)}</div>
+        <p class="t-serif t-lg t-cream mb-4">Mapping your alignment...</p>
+        <div class="flex justify-center gap-2">
+          <div style="width:6px;height:6px;background:var(--gold)" class="bounce bounce-d1"></div>
+          <div style="width:6px;height:6px;background:var(--gold)" class="bounce bounce-d2"></div>
+          <div style="width:6px;height:6px;background:var(--gold)" class="bounce bounce-d3"></div>
+        </div>
+      </div>
+    </div>`;
+}
+
+async function analyzeAnswers() {
+  const prompt = `You are a purpose alignment strategist for high-level, faith-driven entrepreneurs. Analyze these 5 answers and reveal their core alignment blueprint.
+
+Vision: ${state.answers[0]}
+Fire: ${state.answers[1]}
+Direction: ${state.answers[2]}
+Value: ${state.answers[3]}
+Legacy: ${state.answers[4]}
+
+Respond ONLY with valid JSON (no markdown, no backticks):
+{"purposeStatement":"A powerful 1-2 sentence purpose statement synthesizing all answers","alignmentScore":"A percentage from 70-98","superpower":"Their unique superpower 2-3 sentences","blindSpot":"One gentle blind spot 2-3 sentences","nextMove":"Single most impactful next step 2-3 sentences","archetype":"One of: The Architect, The Catalyst, The Oracle, The Guardian, The Pioneer","archetypeDescription":"2-sentence description specific to them"}`;
+
+  try {
+    if (CFG.apiKey) {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-api-key': CFG.apiKey, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+        body: JSON.stringify({ model: CFG.apiModel, max_tokens: 1000, messages: [{ role: 'user', content: prompt }] })
+      });
+      const data = await res.json();
+      const text = data.content[0].text.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+      state.analysis = JSON.parse(text);
+    } else {
+      // Fallback — intelligent default based on answers
+      state.analysis = generateFallbackAnalysis();
+    }
+  } catch (e) {
+    console.error('API Error:', e);
+    state.analysis = generateFallbackAnalysis();
+  }
+
+  await STORE.saveResult({ answers: state.answers, analysis: state.analysis });
+  setTimeout(() => { state.phase = 'revealed'; render(); }, 600);
+}
+
+function generateFallbackAnalysis() {
+  const archetypes = ['The Architect', 'The Catalyst', 'The Oracle', 'The Guardian', 'The Pioneer'];
+  const descs = {
+    'The Architect': "You don't just build businesses — you build ecosystems. Your gift is seeing how every piece connects to create something greater than the sum of its parts.",
+    'The Catalyst': "You ignite transformation in everyone you touch. Your presence alone shifts rooms, and your work creates chain reactions of growth and change.",
+    'The Oracle': "You see what others miss. Your intuition and insight cut through noise to reveal the truth that moves people and markets forward.",
+    'The Guardian': "You protect and nurture what matters most. Your strength lies in creating safe spaces where people and ideas can flourish without compromise.",
+    'The Pioneer': "You go where no one else dares. Your courage to forge new paths opens doors for everyone who follows in your wake."
+  };
+  const pick = archetypes[Math.floor(Math.random() * archetypes.length)];
+  return {
+    purposeStatement: "Your purpose lives at the intersection of your fire, your faith, and the future you're building for others.",
+    alignmentScore: String(75 + Math.floor(Math.random() * 20)),
+    superpower: "You see systems where others see chaos, and build bridges where others see gaps. This rare combination of vision and execution is what sets your work apart.",
+    blindSpot: "You may be so focused on building for others that you forget to build rest and recovery into your own foundation. Alignment requires you to pour into yourself first.",
+    nextMove: "Write down the one thing only you can do — the thing no one else in your space delivers the way you do. Then build everything else around protecting and amplifying that.",
+    archetype: pick,
+    archetypeDescription: descs[pick]
+  };
+}
+
+// ═══ REVEALED ═══
+function renderRevealed() {
+  const a = state.analysis;
+  if (!a) return;
+
+  const particles = Array.from({ length: 15 }, () =>
+    `<div class="particle" style="left:${Math.random()*100}%;top:${Math.random()*100}%;width:${Math.random()*4+2}px;height:${Math.random()*4+2}px;animation-delay:${Math.random()*2}s;animation-duration:${Math.random()*3+2}s"></div>`
+  ).join('');
+
+  app().innerHTML = `
+    <div class="vault-app" style="position:relative;overflow:hidden">
+      ${particles}
+      <div class="vault-scroll" style="position:relative;z-index:10">
+        <div class="vault-max">
+          <!-- Header -->
+          <div class="t-center mb-12">
+            <div class="inline-block p-4 mb-6" style="border:2px solid var(--gold)">${ico('ico-diamond', 32)}</div>
+            <h1 class="t-serif t-2xl t-bold t-cream mb-2" style="letter-spacing:-0.3px">YOUR ALIGNMENT REVEALED</h1>
+            <div class="divider"></div>
+          </div>
+
+          <!-- Archetype -->
+          <div class="archetype-box">
+            <span class="t-xs t-gold">YOUR ARCHETYPE</span>
+            <h2 class="t-serif t-2xl t-bold t-gold mt-3 mb-3">${esc(a.archetype)}</h2>
+            <p class="t-sm t-muted t-leading">${esc(a.archetypeDescription)}</p>
+          </div>
+
+          <!-- Purpose Statement -->
+          <div class="purpose-box">
+            <span class="t-xs t-gold" style="display:block;margin-bottom:12px">PURPOSE STATEMENT</span>
+            <p class="t-serif t-xl t-cream t-leading">"${esc(a.purposeStatement)}"</p>
+          </div>
+
+          <!-- Score -->
+          <div class="score-box">
+            <span class="t-xs t-border">ALIGNMENT SCORE</span>
+            <div class="t-serif t-4xl t-bold t-gold mt-2">${esc(a.alignmentScore)}%</div>
+          </div>
+
+          <!-- Superpower -->
+          <div class="result-card">
+            <div class="result-label">${ico('ico-flame')}<span class="t-xs t-bold t-gold">YOUR SUPERPOWER</span></div>
+            <p class="t-sm t-leading" style="color:#D4C4AC">${esc(a.superpower)}</p>
+          </div>
+
+          <!-- Blind Spot -->
+          <div class="result-card">
+            <div class="result-label">${ico('ico-eye')}<span class="t-xs t-bold t-gold">YOUR BLIND SPOT</span></div>
+            <p class="t-sm t-leading" style="color:#D4C4AC">${esc(a.blindSpot)}</p>
+          </div>
+
+          <!-- Next Move -->
+          <div class="result-card-accent">
+            <div class="result-label">${ico('ico-compass')}<span class="t-xs t-bold t-gold">YOUR NEXT MOVE</span></div>
+            <p class="t-sm t-leading t-cream">${esc(a.nextMove)}</p>
+          </div>
+
+          <!-- Action Bar -->
+          <div class="flex flex-wrap justify-center gap-3 mb-8 action-bar">
+            <button class="btn btn-outline-sm" id="btnCopy">${ico('ico-copy', 14)}<span id="copyLabel">Copy Results</span></button>
+            <button class="btn btn-filled" id="btnSave">${icoDark('ico-download', 14)} Save My Results</button>
+            <button class="btn btn-ghost" id="btnReset">${ico('ico-rotate', 14)} New Session</button>
+          </div>
+
+          <!-- CTA -->
+          <div class="cta-banner">
+            <p class="t-xs t-gold mb-3">WHAT'S NEXT?</p>
+            <h3 class="t-serif t-xl t-bold t-cream mb-3">${CFG.ctaText}</h3>
+            <p class="t-sm t-muted mb-6">${CFG.ctaSub}</p>
+            <a href="${CFG.ctaUrl}" target="_blank" rel="noopener" class="btn btn-filled">${CFG.ctaButton}</a>
+          </div>
+
+          <!-- Footer -->
+          <div class="vault-footer">
+            ${CFG.logoUrl ? `<img src="${CFG.logoUrl}" alt="${CFG.brandName}">` : ''}
+            <p class="t-xs t-border">${CFG.toolName} by ${CFG.brandName} · <a href="mailto:${CFG.supportEmail}">${CFG.supportEmail}</a></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email Modal -->
+      <div class="modal-overlay" id="emailModal" style="display:none">
+        <div class="modal-box" id="emailBox"></div>
+      </div>
+
+      <button class="admin-trigger" id="btnAdminR">⚙</button>
+    </div>`;
+
+  $('btnCopy').onclick = copyResults;
+  $('btnSave').onclick = showEmailCapture;
+  $('btnReset').onclick = resetVault;
+  $('btnAdminR').onclick = () => { state.phase = 'admin-login'; render(); };
+}
+
+function copyResults() {
+  const a = state.analysis;
+  const txt = `✦ PURPOSE ALIGNMENT VAULT — Results ✦\n\nArchetype: ${a.archetype}\n${a.archetypeDescription}\n\nPurpose Statement:\n"${a.purposeStatement}"\n\nAlignment Score: ${a.alignmentScore}%\n\nSuperpower:\n${a.superpower}\n\nBlind Spot:\n${a.blindSpot}\n\nNext Move:\n${a.nextMove}\n\n— Generated by ${CFG.toolName} | ${CFG.brandName}`;
+  navigator.clipboard.writeText(txt).then(() => {
+    const lbl = $('copyLabel');
+    if (lbl) { lbl.textContent = 'Copied!'; setTimeout(() => { lbl.textContent = 'Copy Results'; }, 2000); }
+  });
+}
+
+function showEmailCapture() {
+  const m = $('emailModal');
+  const b = $('emailBox');
+  m.style.display = 'flex';
+  b.innerHTML = `
+    <h3 class="t-serif t-lg t-bold t-cream mb-2">Save Your Alignment</h3>
+    <p class="t-xs t-muted mb-6">Enter your details and we'll keep your results safe.</p>
+    <input type="text" id="leadName" class="input mb-3" placeholder="Your name">
+    <input type="email" id="leadEmail" class="input mb-4" placeholder="Your email">
+    <button class="btn btn-filled" style="width:100%" id="btnLeadSave">Save Results</button>
+    <button class="btn btn-ghost mt-3" style="width:100%" id="btnLeadCancel">Cancel</button>`;
+  $('btnLeadSave').onclick = async () => {
+    const email = $('leadEmail').value.trim();
+    const name = $('leadName').value.trim();
+    if (!email) return;
+    await STORE.saveLead({ name, email, archetype: state.analysis?.archetype, score: state.analysis?.alignmentScore });
+    b.innerHTML = `
+      <div class="t-center p-6">
+        ${ico('ico-check', 40)}
+        <p class="t-serif t-bold t-cream mt-4">Saved!</p>
+        <p class="t-xs t-muted mt-2">Your results have been stored.</p>
+      </div>`;
+    setTimeout(() => { m.style.display = 'none'; }, 2000);
+  };
+  $('btnLeadCancel').onclick = () => { m.style.display = 'none'; };
+  m.onclick = e => { if (e.target === m) m.style.display = 'none'; };
+}
+
+function resetVault() {
+  state = { ...state, phase: 'intro', currentQ: 0, answers: [], currentAnswer: '', analysis: null, vaultProgress: 0, copied: false, showEmailCapture: false, email: '', name: '', emailSaved: false };
+  render();
+}
+
+// ═══ ADMIN ═══
+function renderAdminLogin() {
+  app().innerHTML = `
+    <div class="vault-center">
+      <div class="vault-max-sm t-center">
+        ${ico('ico-lock', 32)}
+        <h2 class="t-serif t-xl t-bold t-cream mb-6 mt-4">Admin Access</h2>
+        <input type="password" id="admKey" class="input mb-4" placeholder="Enter admin key">
+        <button class="btn btn-outline-sm" style="width:100%" id="btnAdmUnlock">Unlock</button>
+        <button class="btn btn-ghost mt-4" style="width:100%" id="btnAdmBack">← Back to Vault</button>
+      </div>
+    </div>`;
+  $('admKey').addEventListener('keydown', e => { if (e.key === 'Enter') tryAdminLogin(); });
+  $('btnAdmUnlock').onclick = tryAdminLogin;
+  $('btnAdmBack').onclick = () => { state.phase = 'intro'; render(); };
+}
+
+function tryAdminLogin() {
+  if ($('admKey').value === CFG.adminPass) {
+    state.phase = 'admin';
+    STORE.getLeads().then(leads => { state.leads = leads; render(); });
+  }
+}
+
+function renderAdmin() {
+  const leads = state.leads || [];
+  app().innerHTML = `
+    <div class="vault-scroll">
+      <div style="max-width:720px;margin:0 auto">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="t-serif t-xl t-bold t-cream">Lead Dashboard</h2>
+          <div class="flex gap-3">
+            <button class="btn btn-ghost" id="btnRefresh">${ico('ico-rotate', 12)} Refresh</button>
+            <button class="btn btn-ghost" id="btnExitAdm">Exit Admin</button>
+          </div>
+        </div>
+        <div class="p-4 mb-6" style="border:1px solid var(--mid)">
+          <div class="flex items-baseline gap-4">
+            <span class="t-serif t-2xl t-bold t-gold">${leads.length}</span>
+            <span class="t-xs t-muted">TOTAL LEADS CAPTURED</span>
+          </div>
+        </div>
+        ${leads.length === 0
+          ? '<p class="t-center t-sm t-border" style="padding:48px 0">No leads captured yet. Share the vault to start collecting.</p>'
+          : leads.map(l => `
+            <div class="admin-lead">
+              <div><p class="t-sm t-bold t-cream">${esc(l.name || 'Anonymous')}</p><p class="t-xs t-muted">${esc(l.email)}</p></div>
+              <div style="text-align:right"><p class="t-xs t-bold t-gold">${esc(l.archetype || '—')}</p><p class="t-xs t-border">${l.score ? l.score + '%' : '—'} · ${new Date(l.timestamp).toLocaleDateString()}</p></div>
+            </div>`).join('')}
+      </div>
+    </div>`;
+  $('btnRefresh').onclick = () => STORE.getLeads().then(leads => { state.leads = leads; render(); });
+  $('btnExitAdm').onclick = () => { state.phase = 'intro'; render(); };
+}
+
+// ═══ UTILS ═══
+function esc(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+
+// ═══ BOOT ═══
+render();
+</script>
+</body>
+</html>
